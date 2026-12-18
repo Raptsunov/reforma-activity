@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://d5drb7dhmiilcnmv788u.tmjd4m4j.apigw.yandexcloud.net; base-uri 'none'; form-action 'none'">
+  <title>Моя активность — ReformaLab</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./team.css">
+  <script src="./dashboard.js" defer></script>
+  <script src="./team.js" defer></script>
+</head>
+<body>
+  <div class="reforma-activity">
+    <main id="login-panel" class="ra-shell">
+      <header class="ra-header">
+        <div>
+          <div class="ra-brand">ReformaLab</div>
+          <h1>Моя активность</h1>
+        </div>
+      </header>
+      <form id="login" class="ra-login">
+        <label>Логин<input name="login" autocomplete="username" maxlength="64" required></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+        <button class="ra-button" type="submit">Войти</button>
+        <p id="login-status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <div id="report" hidden>
+      <div class="ra-session"><button id="logout" class="ra-button" type="button">Выйти</button></div>
+      <div id="dashboard"></div>
+    </div>
+  </div>
+</body>
+</html>
