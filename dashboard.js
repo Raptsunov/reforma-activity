@@ -55,7 +55,7 @@ function mountDashboard(root, request, demo = false, personal = false) {
   dateField.max = today;
   dateField.value = today;
   const query = root.querySelector('.ra-query');
-  if (personal) query.closest('label').hidden = true;
+  if (personal) query.closest('label').remove();
   const content = root.querySelector('.ra-content');
   const status = root.querySelector('.ra-status');
   let report;
