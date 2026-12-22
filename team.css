@@ -18,3 +18,23 @@
 .reforma-activity .ra-login p { color: #9c2236; margin: 0; }
 .reforma-activity .ra-login p:empty { display: none; }
 .reforma-activity .ra-session { max-width: 1480px; margin: 0 auto; padding: 10px 20px 0; text-align: right; }
+.reforma-activity .ra-session { display: flex; justify-content: space-between; gap: 12px; }
+.reforma-activity .ra-session nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.reforma-activity .ra-session button[aria-pressed=true] { background: #dcefed; color: #155950; }
+.reforma-activity .ra-work label { display: grid; width: fit-content; gap: 5px; font-weight: 600; }
+.reforma-activity .ra-work input { font: inherit; padding: 6px 9px; border: 1px solid #c4d2df; border-radius: 6px; }
+.reforma-activity .ra-work-list { display: grid; gap: 10px; }
+.reforma-activity .ra-work-card { background: white; border: 1px solid #d6e1e9; border-radius: 12px; padding: 15px; }
+.reforma-activity .ra-work-title { background: transparent; padding: 2px; border: 0; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.reforma-activity .ra-work-metrics { line-height: 1.65; }
+.reforma-activity .ra-work-edit { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.reforma-activity .ra-work-calendar { display: grid; max-width: 420px; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.reforma-activity .ra-work-date { aspect-ratio: 1.25; display: grid; place-items: center; font: inherit; background: #f7f9fb; color: #142a39; border: 1px solid #e0e9ef; border-radius: 6px; }
+.reforma-activity button.ra-work-date { cursor: pointer; }
+.reforma-activity .ra-work-date.is-scheduled { border: 2px solid #315d79; font-weight: 700; }
+.reforma-activity .ra-work-date[data-score="100"] { background: #b7ead2; }
+.reforma-activity .ra-work-date[data-score="80"] { background: #ffc98c; }
+.reforma-activity .ra-work-date[data-score="50"] { background: #ffe583; }
+.reforma-activity .ra-work-date[data-score="0"] { background: #f9b9ba; }
+.reforma-activity .ra-work-legend, .reforma-activity .ra-work-notice { color: #435967; }
+.reforma-activity .ra-work-days { display: grid; gap: 7px; }

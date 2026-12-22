@@ -1,4 +1,4 @@
-function mountDashboard(root, request, demo = false, personal = false) {
+function mountDashboard(root, request, demo = false, personal = false, todayOnly = false) {
   const russianClock = new Intl.DateTimeFormat('ru-RU', {
     timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
@@ -54,6 +54,7 @@ function mountDashboard(root, request, demo = false, personal = false) {
   const dateField = root.querySelector('.ra-date');
   dateField.max = today;
   dateField.value = today;
+  if (todayOnly) dateField.closest('label').remove();
   const query = root.querySelector('.ra-query');
   if (personal) query.closest('label').remove();
   const content = root.querySelector('.ra-content');

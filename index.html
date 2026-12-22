@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./dashboard.css">
   <link rel="stylesheet" href="./team.css">
   <script src="./dashboard.js" defer></script>
+  <script src="./work-schedule.js" defer></script>
   <script src="./team.js" defer></script>
 </head>
 <body>
@@ -29,8 +30,15 @@
       </form>
     </main>
     <div id="report" hidden>
-      <div class="ra-session"><button id="logout" class="ra-button" type="button">Выйти</button></div>
+      <div class="ra-session">
+        <nav aria-label="Разделы отчёта">
+          <button id="activity-tab" class="ra-button" type="button" aria-pressed="true">Шкала активности</button>
+          <button id="schedule-tab" class="ra-button" type="button" aria-pressed="false">Рабочий график</button>
+        </nav>
+        <button id="logout" class="ra-button" type="button">Выйти</button>
+      </div>
       <div id="dashboard"></div>
+      <div id="schedule" hidden></div>
     </div>
   </div>
 </body>
