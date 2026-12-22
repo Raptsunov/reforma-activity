@@ -4,13 +4,10 @@ function mountWorkSchedule(root, request, admin) {
   const formatMoney = new Intl.NumberFormat('ru-RU', {
     style: 'currency', currency: 'RUB', minimumFractionDigits: 0, maximumFractionDigits: 2
   });
-  const dateFormat = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit'
-  });
+  const monthFormat = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const money = kopecks => formatMoney.format(kopecks / 100);
   const duration = seconds => Math.floor(seconds / 3600) + ' ч ' + Math.floor(seconds % 3600 / 60) + ' мин';
   let generation = 0;
-  let today = dateFormat.format(new Date());
 
   function element(tag, text = '', className = '') {
     const node = document.createElement(tag);
@@ -21,9 +18,8 @@ function mountWorkSchedule(root, request, admin) {
 
   const shell = element('section', '', 'ra-shell ra-work');
   const label = element('label', 'Месяц');
-  const monthInput = element('input');
-  monthInput.type = 'month';
-  monthInput.value = today.slice(0, 7);
+  const monthInput = element('select');
+  monthInput.disabled = true;
   label.append(monthInput);
   const notice = element('p', '', 'ra-work-notice');
   notice.setAttribute('role', 'status');
@@ -166,16 +162,27 @@ function mountWorkSchedule(root, request, admin) {
     list.replaceChildren();
     notice.textContent = 'Загружаем график…';
     try {
-      const data = await request('schedule', { month });
+      const data = await request('schedule', month ? { month } : {});
       if (!current()) return;
       if (data.pending) {
         notice.textContent = 'Данные ещё загружаются. Выберите месяц заново.';
         return;
       }
-      today = data.today;
+      if (data.months) {
+        const thisMonth = data.today.slice(0, 7);
+        monthInput.replaceChildren(...data.months.map(value => {
+          const suffix = value === thisMonth ? ' · текущий' : value > thisMonth ? ' · следующий' : '';
+          const option = element('option', monthFormat.format(new Date(value + '-01T00:00:00Z')) + suffix);
+          option.value = value;
+          return option;
+        }));
+        monthInput.value = data.month;
+        monthInput.disabled = false;
+      }
+      const selectedMonth = data.month;
       const cards = new Map();
       for (const person of data.employees) {
-        const manager = managerCard(person, month);
+        const manager = managerCard(person, selectedMonth);
         cards.set(person.id, manager);
         list.append(manager.card);
         if (person.id === expandId) manager.expand();
@@ -188,7 +195,7 @@ function mountWorkSchedule(root, request, admin) {
         try {
           let result;
           for (let attempt = 0; attempt < 3 && current(); attempt++) {
-            result = await request('schedule', { month, day });
+            result = await request('schedule', { month: selectedMonth, day });
             if (!result.pending) break;
           }
           if (!current()) return;
